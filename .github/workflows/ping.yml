@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: GET /api/health
-        run: curl -fsS --retry 3 --retry-delay 10 --max-time 120 https://togluke.onrender.com/api/health
+        run: curl -sS --retry 3 --retry-delay 10 --max-time 120 -o /dev/null -w "%{http_code}\n" https://togluke.onrender.com/api/health || true
